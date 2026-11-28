@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>LIVE AT THE CAMPFIRE (ACOUSTIC) — Signal Archive</title>
+<link rel="stylesheet" href="shared/archive.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<nav class="sa-nav"><a href="https://zanzietattoos-bit.github.io/signal-archive/">&larr; Signal Archive</a><strong>The Fare Evaders</strong></nav>
+<header class="hero">
+ <div class="ht">
+  <p class="prompt">The Fare Evaders &middot; acoustic compilation</p>
+  <h1>LIVE AT THE<span>CAMPFIRE</span></h1>
+  <p class="lede">Eight acoustic re-takes of existing Fare Evaders songs, one take each. A compilation of Cover remixes, not a new album of new songs. Display titles drop the suffix (Live at the Campfire); the album already carries it.</p>
+  <ul class="chips"><li>8 tracks</li><li id="rt"></li><li>Single takes</li><li>Acoustic compilation</li><li class="warn">Machine-checked only</li></ul>
+ </div>
+ <img class="art" src="artwork/cover.jpg" alt="Placeholder cover: The Fare Evaders, Live at the Campfire, Acoustic, in black condensed type on a mustard field, labelled 8 tracks, placeholder art" width="1400" height="1400">
+</header>
+<div class="wrap">
+ <main>
+  <section class="proc" aria-labelledby="ph">
+   <div class="phd"><h2 id="ph">The record</h2><span class="stat" id="stat">waiting</span></div>
+   <div class="now"><span class="nn" id="nn">--</span><div><div class="nt" id="nt">nothing chosen</div><div class="nx" id="nx"></div></div></div>
+   <div id="player"></div>
+  </section>
+ </main>
+ <aside class="side">
+  <section class="card"><h3>Details</h3>
+   <dl><dt>Album</dt><dd>LIVE AT THE CAMPFIRE (ACOUSTIC)</dd><dt>Artist</dt><dd>The Fare Evaders</dd><dt>Tracks</dt><dd id="f1"></dd><dt>Takes</dt><dd>One exported take per track (Cover remixes from the private playlist logged 12 November 2026).</dd><dt>Runtime</dt><dd id="f2"></dd><dt>Links logged</dt><dd>12 Nov 2026</dd><dt>What this is</dt><dd>A compilation of acoustic re-takes of existing Fare Evaders songs, not a new set of originals. PIPE DREAM is a song from the UNCOMMITTED / SoundCloud set. FORKED TONGUE and THIRD EYE OPEN are from WRITE PERMISSION. TWO STOPS, PLEASE HOLD, EXPENSIVE TASTE and MY WEEKEND are from PUBLIC NUISANCE. WAY UP is a Fare Evaders standalone (SoundCloud / public Suno profile).</dd><dt>Liked</dt><dd>None of the eight exported clips is liked in Suno.</dd><dt>Credit</dt><dd>The Fare Evaders. Rook Anvil — produced and written by.</dd><dt>Format</dt><dd>MP3 320 kbps</dd></dl></section>
+  <section class="card"><h3>Lyrics</h3><p class="sm">Lyrics for FORKED TONGUE and THIRD EYE OPEN are held locally from the WRITE PERMISSION album and are shown unchanged. No lyrics are held locally for the other six tracks, so none are shown, and none were transcribed or invented. A spoken intro/outro script for this session is held separately (fare_evaders/campfire/INTROS.md); it is a generation script, not a lyric sheet, and is not shown in the player.</p></section>
+  <section class="card"><h3>About this record</h3><p class="sm">The local studio index records this as Live at the Campfire (Acoustic): eight Cover remixes with spoken intros and outros, playlist 3f31d859, 12 November 2026, using the campfire style prompt and intro script. It also flags that PIPE DREAM, FORKED TONGUE and THIRD EYE OPEN inherited exclusions of acoustic textures. No official artwork for this compilation was found locally.</p></section>
+ </aside>
+</div>
+<section class="band"><div class="in"><h2>Notes from the measurements</h2><p id="selintro"></p><ul id="sel" class="sel"></ul><p class="tiny">Nobody has listened to these edits. Every note on this page comes from measuring the audio, not from hearing it.</p></div></section>
+<section class="band dk"><div class="in"><h2>Credits</h2><div id="credits"></div></div></section>
+<script src="manifest.js"></script>
+<script src="shared/signal-player.js"></script>
+<script>
+(function(){
+ var M=window.ALBUM_MANIFEST, root=document.getElementById('player'), N=M.tracks.length, $=function(i){return document.getElementById(i)}, P=function(n){return('0'+n).slice(-2)};
+ SignalPlayer.mount(root,M);
+ $('rt').textContent=SignalPlayer.fmt(M.total_duration); $('f1').textContent=N; $('f2').textContent=SignalPlayer.fmt(M.total_duration); $('selintro').textContent=M.selection_summary;
+ var sl=$('sel'); M.tracks.forEach(function(t){var li=document.createElement('li');var b=document.createElement('b');b.textContent=P(t.n)+' '+t.title;li.appendChild(b);
+  li.appendChild(document.createTextNode(' \u2014 '+t.selection+(t.flags&&t.flags.length?' Flag: '+t.flags.join(' '):' No flags on this take.')));if(t.flags&&t.flags.length)li.className='fl';sl.appendChild(li);});
+ var c=M.credits, ch=$('credits');
+ [c.band,c.producer_writer,c.voice_and_music,c.artwork,c.lyrics,'Audio: '+M.audio_note].forEach(function(r,i){var p=document.createElement('p');p.textContent=r;if(i>=3)p.className='tiny';ch.appendChild(p);});
+ root.addEventListener('sp:track',function(e){var t=e.detail.track, nx=M.tracks[e.detail.index+1];
+  $('nn').textContent=P(t.n); $('nt').textContent=t.title; $('nx').textContent=nx?'next: '+P(nx.n)+' '+nx.title:'end of the record'; $('stat').textContent='playing';});
+})();
+</script>
+</body>
+</html>
